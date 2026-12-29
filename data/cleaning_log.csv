@@ -1,0 +1,14 @@
+rule,rows_affected,reason
+Trim spaces in text columns,0,Stop one category appearing as two
+Invalid review dates set to blank,0,Dates must be real dates
+Review dates after 2026-09-14 (kept),0,Cannot postdate the snapshot
+Flag rows identical to another row (kept),2133,"No listing ID, so duplication is unproven; 1568 are extra copies"
+Price missing (left blank),10512,Guessing prices would invent data
+Price zero or negative,0,Invalid value check
+"Flag price above $10,000 (kept)",10,Unusual but not provably wrong
+Minimum nights missing (left blank),8,No reliable way to know it
+Flag minimum nights above 365 (kept),16,Unusual stay requirement
+availability_365 outside 0-365,0,Valid range check
+No reviews: date and monthly rate left blank,8114,Blank because no review exists
+Reviewed listings with missing review fields,0,Consistency check
+New column stay_type,29910,Separates 30+ night rentals from shorter ones

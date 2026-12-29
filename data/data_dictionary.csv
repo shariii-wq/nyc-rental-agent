@@ -1,0 +1,17 @@
+column,type,missing,meaning
+neighbourhood_group,str,0,Borough
+neighbourhood,str,0,Neighbourhood
+room_type,str,0,Type of accommodation
+price,float64,10512,Listed price (USD assumed; not a booked price)
+minimum_nights,float64,8,"Minimum stay, nights"
+number_of_reviews,int64,0,Total reviews
+last_review,datetime64[us],8114,Date of latest review
+reviews_per_month,float64,8114,Average reviews per month
+calculated_host_listings_count,int64,0,Listings held by the host
+availability_365,int64,0,Days open for booking in next 365 (not occupancy)
+number_of_reviews_ltm,int64,0,Reviews in last 12 months
+is_repeated_row,bool,0,True if identical to another row
+is_extreme_price,bool,0,True if price > 10000
+is_extreme_min_nights,bool,0,True if minimum_nights > 365
+has_reviews,bool,0,True if number_of_reviews > 0
+stay_type,string,8,"long stay if minimum_nights >= 30, short stay if < 30, blank if unknown"
