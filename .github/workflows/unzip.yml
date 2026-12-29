@@ -1,0 +1,20 @@
+name: unzip
+on:
+  push:
+    paths: ['.github/workflows/unzip.yml']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o nyc-rental-agent.zip
+          cp -r nyc-rental-agent/. .
+          rm -r nyc-rental-agent nyc-rental-agent.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add app"
+          git push
